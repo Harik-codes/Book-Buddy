@@ -1,0 +1,144 @@
+/* ===== Global ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f7f5f2;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #4a2c2a;
+  margin: 30px 0;
+  letter-spacing: 2px;
+}
+
+#logo-image {
+  width: 70px;
+  vertical-align: middle;
+  margin-right: 15px;
+}
+
+.book-image {
+  display: block;
+  margin: 0 auto;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  background: #4a2c2a;
+  padding: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffd6a5;
+}
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 400px;
+  max-width: 90%;
+  margin: 30px auto;
+}
+
+input {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 30px;
+  border: 2px solid #4a2c2a;
+  font-size: 1rem;
+  outline: none;
+}
+
+input:focus {
+  box-shadow: 0 0 10px rgba(74, 44, 42, 0.4);
+}
+
+.search {
+  display: block;
+  width: 30%;
+  padding: 10px 15px;
+  margin: 5px auto;
+  border-radius: 20px;
+  border: 2px solid #4a2c2a;
+  font-size: 1rem;
+}
+body > div {
+  padding: 20px;
+}
+
+.book-card {
+  background: white;
+  width: 300px;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+}
+
+.book-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.book-card h2 {
+  color: #4a2c2a;
+}
+
+.book-card p {
+  line-height: 1.5;
+}
+
+button {
+  background: #4a2c2a;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: #6b453f;
+}
+
+button:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+li > button {
+  margin-left: 10px;
+}
+
+.book-image {
+  display: block;
+  margin: 0 auto;
+  height: 100px;
+  width: 100px;
+}
