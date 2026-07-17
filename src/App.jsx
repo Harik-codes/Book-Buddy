@@ -1,38 +1,131 @@
+import { useState, useEffect } from "react";
+import { Route, Routes } from "react-router";
+import Books from "./Books/Books";
+import axios from "axios";
+import "./app.css";
+import Login from "./Auth/Login.jsx";
+import Register from "./Auth/Register.jsx";
+import AboutMe from "./Books/AboutMe.jsx";
+import Layout from "./layout/Layout.jsx";
+import Error from "./Books/Error.jsx";
+import Book from "./Books/Book.jsx";
+import { useNavigate } from "react-router";
+
 function App() {
+  const [books, setBooks] = useState([]);
+  const [user, setUser] = useState({});
+  const [reserves, setReserve] = useState([]);
+  const [search, setSearch] = useState("");
+
+  const navigate = useNavigate();
+
+  const fetchData = async () => {
+    const { data } = await axios.get(
+      "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/books",
+    );
+    setBooks(data);
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const authenticate = async () => {
+    try {
+      if (window.localStorage.getItem("token")) {
+        const { data } = await axios.get(
+          "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/users/me",
+          {
+            headers: {
+              Authorization: `Bearer ${window.localStorage.getItem("token")}`,
+            },
+          },
+        );
+        setUser(data);
+      }
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    const checkUser = async () => {
+      await authenticate();
+    };
+    checkUser();
+  }, []);
+
+  const fetchReserves = async () => {
+    const { data } = await axios.get(
+      "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/reservations",
+      {
+        headers: {
+          Authorization: `Bearer ${window.localStorage.getItem("token")}`,
+        },
+      },
+    );
+    setReserve(data);
+  };
+
+  useEffect(() => {
+    if (window.localStorage.getItem("token")) {
+      fetchReserves();
+    }
+  }, []);
+
+  const filteredBooks = books.filter((book) => {
+    return book.title.toLowerCase().includes(search.toLowerCase());
+  });
+
   return (
     <div>
-      <h1>
+      <h1
+        onClick={() => {
+          navigate("/");
+        }}
+      >
         <img id="logo-image" src="books.png" />
-        Library App
+        Book Buddy
       </h1>
 
-      <p>
-        Complete the React components needed to allow users to browse a library catalog, check out
-        books, log in to their account,
-        <br />
-        log out of their account, review their account, and return books that they've finished
-        reading.
-      </p>
-
-      <p>
-        Recall that React really only cares about state. When our state changes our view changes as
-        well.
-      </p>
-
-      <p>
-        To that end, you may need to use some state in this top-level component in other components
-        by passing them down as a prop.
-      </p>
-      <p>OR</p>
-      <p>
-        Implement context in a way that allows all the components the need to know what's in the
-        context to have access to and be able to consume the right context.
-      </p>
-
-      <p>
-        Don't forget that our URL should dictate our view! Set up React Router to navigate between
-        the different views of your single page application!
-      </p>
+      <Routes>
+        <Route element={<Layout setUser={setUser} user={user} />}>
+          <Route
+            index
+            element={
+              <Books
+                fetchData={fetchData}
+                books={filteredBooks}
+                fetchReserves={fetchReserves}
+                reserves={reserves}
+                user={user}
+                search={search}
+                setSearch={setSearch}
+              />
+            }
+          />
+          <Route path="/books/:id" element={<Book books={books} />} />
+          <Route
+            path="/login"
+            element={<Login authenticate={authenticate} />}
+          />
+          <Route
+            path="/register"
+            element={<Register authenticate={authenticate} />}
+          />
+          <Route
+            path="/aboutme"
+            element={
+              <AboutMe
+                user={user}
+                fetchData={fetchData}
+                fetchReserves={fetchReserves}
+                reserves={reserves}
+                setReserve={setReserve}
+              />
+            }
+          />
+          <Route path="*" element={<Error />} />
+        </Route>
+      </Routes>
     </div>
   );
 }
